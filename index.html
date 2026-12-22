@@ -3,364 +3,218 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101010">
 <title>KOPERASI LIFE</title>
 
 <style>
 :root{
-  --black:#090b0d;
-  --dark:#17191b;
-  --paper:#ded5b9;
-  --paper-dark:#b5aa8d;
-  --ink:#292821;
-  --green:#a9b88a;
-  --green-dark:#536b4d;
-  --red:#b94e45;
-  --yellow:#e3c56d;
+ --bg:#101010;
+ --panel:#20201d;
+ --line:#514c40;
+ --paper:#ded5b9;
+ --ink:#292821;
+ --green:#a9c18a;
+ --red:#c56a5b;
+ --yellow:#e3c56d;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:#08090a;
-  color:#eee;
-  font-family:monospace;
-  overflow-x:hidden;
-  image-rendering:pixelated;
+html,body{
+ margin:0;min-height:100%;
+ background:var(--bg);color:#eee;
+ font-family:monospace;
+ touch-action:pan-y;
 }
 button{
-  font-family:monospace;
-  font-weight:bold;
-  cursor:pointer;
-  touch-action:manipulation;
+ font-family:monospace;
+ touch-action:manipulation;
+ -webkit-tap-highlight-color:transparent;
+ user-select:none;
 }
 #game{
-  width:100%;
-  max-width:1200px;
-  margin:auto;
-  min-height:100vh;
-  padding:8px;
+ width:100%;max-width:1100px;margin:auto;
+ padding:8px;
 }
 .topbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  padding:7px 5px;
-  font-size:11px;
-  flex-wrap:wrap;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:8px;flex-wrap:wrap;
+ padding:8px 3px;
 }
-.logo{
-  font-size:16px;
-  letter-spacing:2px;
-  color:#d7c58c;
-  font-weight:bold;
-}
-.stats{
-  display:flex;
-  gap:10px;
-  color:#b6b6a7;
-}
-.stats b{color:#f0dfaa}
+.logo{font-weight:bold;color:#d9c58b;font-size:16px;letter-spacing:2px}
+.stats{display:flex;gap:9px;font-size:10px;color:#aaa}
+.stats b{color:#f1dda1}
 .scene{
-  width:100%;
-  position:relative;
-  aspect-ratio:16/9;
-  overflow:hidden;
-  background:#393838;
-  border:4px solid #292929;
-  box-shadow:0 0 0 2px #555;
+ width:100%;position:relative;
+ aspect-ratio:16/9;overflow:hidden;
+ background:#514e48;border:4px solid #292929;
+ box-shadow:0 0 0 2px #686257;
 }
-#art{
-  width:100%;
-  height:100%;
-  display:block;
-  image-rendering:pixelated;
-}
-.scene-ui{
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-}
-.npc-dialog{
-  position:absolute;
-  left:2%;
-  top:32%;
-  width:27%;
-  color:#29251f;
-  background:#e0d8c5;
-  border:3px solid #776e5d;
-  padding:5px;
-  font-size:clamp(6px,1.2vw,12px);
-  line-height:1.4;
-  box-shadow:3px 3px #252525;
-}
-.npc-dialog:after{
-  content:"";
-  position:absolute;
-  bottom:-9px;
-  left:15px;
-  border-width:8px 8px 0 0;
-  border-style:solid;
-  border-color:#e0d8c5 transparent transparent transparent;
+#art{width:100%;height:100%;display:block}
+.scene-ui{position:absolute;inset:0;pointer-events:none}
+.dialog{
+ position:absolute;left:2%;top:30%;width:25%;
+ background:#e0d8c5;color:#29251f;
+ border:3px solid #776e5d;padding:5px;
+ font-size:clamp(6px,1vw,11px);
+ line-height:1.4;
 }
 .card{
-  position:absolute;
-  left:30%;
-  bottom:8%;
-  width:29%;
-  height:48%;
-  background:#d9d0b6;
-  color:#302c25;
-  border:5px solid #867b61;
-  box-shadow:5px 5px 0 #181818;
-  padding:3%;
-  transform:rotate(-1deg);
-  overflow:hidden;
+ position:absolute;left:28%;bottom:7%;
+ width:32%;height:49%;
+ background:#ded5b9;color:#302c25;
+ border:5px solid #887d63;
+ box-shadow:4px 4px #171717;
+ padding:2.5%;overflow:hidden;
 }
-.card-head{
-  text-align:center;
-  font-size:clamp(6px,1.2vw,12px);
-  font-weight:bold;
-  border-bottom:2px solid #82785e;
-  padding-bottom:4px;
-  margin-bottom:5px;
+.card-title{
+ text-align:center;font-size:clamp(6px,1.1vw,11px);
+ font-weight:bold;border-bottom:2px solid #81765e;
+ padding-bottom:4px;margin-bottom:5px;
 }
-.card-sub{
-  text-align:center;
-  font-size:clamp(5px,.8vw,9px);
-  margin-bottom:7px;
-}
+.card-sub{text-align:center;font-size:clamp(5px,.75vw,8px);margin-bottom:7px}
 .card-field{
-  font-size:clamp(6px,1.05vw,11px);
-  margin:5px 0;
-  border-bottom:1px dotted #9b9075;
-  padding-bottom:3px;
-  overflow-wrap:anywhere;
+ font-size:clamp(6px,1vw,10px);
+ border-bottom:1px dotted #9b9075;
+ padding:4px 0;overflow-wrap:anywhere;
 }
 .card-field small{
-  display:block;
-  font-size:clamp(5px,.75vw,8px);
-  color:#77705e;
-  margin-bottom:2px;
+ display:block;font-size:clamp(5px,.7vw,8px);
+ color:#77705e;margin-bottom:2px;
 }
-.card-seal{
-  position:absolute;
-  right:5%;
-  bottom:4%;
-  width:22%;
-  aspect-ratio:1;
-  border:3px double #9a4b40;
-  border-radius:50%;
-  color:#9a4b40;
-  display:grid;
-  place-items:center;
-  font-size:clamp(5px,.8vw,9px);
-  transform:rotate(-15deg);
+.seal{
+ position:absolute;right:4%;bottom:4%;
+ border:3px double #9a4b40;border-radius:50%;
+ color:#9a4b40;width:20%;aspect-ratio:1;
+ display:grid;place-items:center;font-size:8px;
 }
 .monitor{
-  position:absolute;
-  right:2%;
-  top:8%;
-  width:36%;
-  height:75%;
-  background:#c9c1aa;
-  border:7px solid #55534a;
-  box-shadow:5px 5px 0 #1b1b1b;
-  color:#24271e;
-  padding:2%;
-  overflow:hidden;
+ position:absolute;right:2%;top:7%;
+ width:37%;height:77%;
+ background:#c9c1aa;
+ border:7px solid #55534a;
+ box-shadow:4px 4px #1b1b1b;
+ color:#24271e;padding:2%;overflow:hidden;
 }
 .monitor-head{
-  display:flex;
-  justify-content:space-between;
-  gap:3px;
-  border-bottom:2px solid #68775a;
-  padding-bottom:4px;
-  font-size:clamp(6px,1.1vw,11px);
-  font-weight:bold;
-  color:#42513d;
+ display:flex;justify-content:space-between;
+ border-bottom:2px solid #68775a;
+ padding-bottom:4px;font-size:clamp(6px,1vw,10px);
+ font-weight:bold;color:#42513d;
 }
 .monitor-content{
-  margin-top:5px;
-  height:calc(100% - 20px);
-  overflow:auto;
-  scrollbar-width:thin;
+ height:calc(100% - 20px);
+ margin-top:4px;overflow:auto;
 }
-.monitor-section{
-  font-size:clamp(5px,.85vw,9px);
-  font-weight:bold;
-  color:#58694d;
-  border-bottom:1px solid #8d9078;
-  padding:4px 0 2px;
-  margin-top:4px;
+.section{
+ font-size:clamp(5px,.8vw,9px);
+ font-weight:bold;color:#58694d;
+ border-bottom:1px solid #8d9078;
+ padding:4px 0 2px;margin-top:3px;
 }
-.monitor-row{
-  display:grid;
-  grid-template-columns:38% 62%;
-  gap:2px;
-  padding:3px 0;
-  border-bottom:1px dotted #aaa18a;
-  font-size:clamp(5px,.85vw,9px);
-  overflow-wrap:anywhere;
+.data-row{
+ display:grid;grid-template-columns:39% 61%;
+ gap:2px;padding:3px 0;
+ border-bottom:1px dotted #aaa18a;
+ font-size:clamp(5px,.8vw,9px);
+ overflow-wrap:anywhere;
 }
-.monitor-row span{color:#68634f}
-.monitor-row b{font-weight:bold}
-.loan-status{
-  margin-top:5px;
-  padding:5px;
-  font-size:clamp(6px,.95vw,10px);
-  line-height:1.4;
-  background:#b8b39a;
-  border-left:4px solid #687b50;
+.data-row span{color:#68634f}
+.loan{
+ margin-top:5px;padding:5px;
+ font-size:clamp(5px,.85vw,9px);
+ line-height:1.5;background:#b8b39a;
+ border-left:4px solid #687b50;
 }
-.loan-status.clean{border-color:#537d4c}
-.loan-status.arrears{border-color:#b17b34}
-.loan-status.bad{border-color:#a33f38}
-.monitor-stand{
-  position:absolute;
-  right:14%;
-  bottom:4%;
-  width:12%;
-  height:5%;
-  background:#5a5549;
+.loan.clean{border-color:#537d4c}
+.loan.arrears{border-color:#b17b34}
+.loan.bad{border-color:#a33f38}
+.stand{
+ position:absolute;right:13%;bottom:3%;
+ width:13%;height:5%;background:#5a5549;
 }
-.monitor-base{
-  position:absolute;
-  right:9%;
-  bottom:1%;
-  width:22%;
-  height:3%;
-  background:#696456;
+.base{
+ position:absolute;right:8%;bottom:0;
+ width:23%;height:3%;background:#696456;
 }
-.screen-bottom{
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-  padding:8px 2px;
-  color:#9c9b8c;
-  font-size:10px;
+.bottom-info{
+ display:flex;justify-content:space-between;
+ font-size:10px;color:#aaa;
+ padding:8px 2px;
 }
 .controls{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:7px;
-  margin-top:5px;
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:8px;margin-top:7px;
 }
 .btn{
-  min-height:43px;
-  padding:9px 5px;
-  background:#343b34;
-  color:#e6dfc6;
-  border:2px solid #626b55;
-  font-size:11px;
+ border:2px solid #676b58;
+ background:#343b34;color:#eee;
+ min-height:48px;padding:10px 5px;
+ font-size:11px;font-weight:bold;
+ border-radius:2px;
+ cursor:pointer;
 }
-.btn:active{transform:translateY(2px)}
-.btn:disabled{opacity:.35}
-.btn.search{background:#394d3d}
-.btn.pass{background:#31543a;border-color:#73956b}
-.btn.reject{background:#633632;border-color:#a65c51}
-.btn.next{background:#554b30;border-color:#a18b52}
+.btn:active{filter:brightness(1.35);transform:translateY(2px)}
+.btn:disabled{
+ opacity:.35;
+ filter:grayscale(1);
+ cursor:not-allowed;
+}
+.search{background:#3b523d;border-color:#829b71}
+.pass{background:#31543a;border-color:#73956b}
+.reject{background:#633632;border-color:#a65c51}
+.next{background:#554b30;border-color:#a18b52}
 .message{
-  min-height:42px;
-  margin-top:8px;
-  background:#171a18;
-  border:1px solid #41483b;
-  padding:9px;
-  color:#c9c5b3;
-  font-size:11px;
-  line-height:1.5;
+ min-height:45px;margin-top:8px;
+ background:#191c19;border:1px solid #45483e;
+ padding:10px;font-size:11px;
+ line-height:1.5;color:#d0cbb9;
 }
-.message.good{color:#a9d59a;border-color:#57794b}
+.message.good{color:#b5dc9c;border-color:#57794b}
 .message.bad{color:#e69a8b;border-color:#914c43}
 .lower{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-  margin-top:10px;
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:8px;margin-top:10px;
 }
 .box{
-  background:#171a19;
-  border:1px solid #42483e;
-  padding:10px;
+ background:#191b19;border:1px solid #42483e;
+ padding:10px;
 }
 .box-title{
-  color:#c9b978;
-  font-size:11px;
-  border-bottom:1px solid #44483e;
-  padding-bottom:6px;
-  margin-bottom:7px;
+ color:#c9b978;font-size:11px;
+ border-bottom:1px solid #44483e;
+ padding-bottom:6px;margin-bottom:7px;
 }
-.box p{
-  font-size:10px;
-  line-height:1.6;
-  color:#b4b4a5;
-  margin:4px 0;
+.box p{font-size:10px;line-height:1.5;color:#b4b4a5;margin:4px 0}
+.upgrade{
+ width:100%;min-height:36px;margin:5px 0;
+ background:#343b34;border:1px solid #697459;
+ color:#eee;font-size:10px;
 }
-.upgrade-btn{
-  width:100%;
-  margin-top:6px;
-  min-height:35px;
-  background:#343b34;
-  border:1px solid #697459;
-  color:#e7dfc2;
-  font-size:10px;
-}
-.log{
-  font-size:9px;
-  color:#a8aa9a;
-  line-height:1.7;
-  max-height:90px;
-  overflow:auto;
-}
-.hidden{display:none!important}
+.log{font-size:9px;color:#aaa;line-height:1.7}
 @media(max-width:600px){
-  #game{padding:5px}
-  .topbar{font-size:9px}
-  .logo{font-size:13px}
-  .stats{gap:6px;font-size:9px}
-  .scene{
-    aspect-ratio:4/3;
-    border-width:3px;
-  }
-  .npc-dialog{
-    top:30%;
-    width:26%;
-    padding:3px;
-    font-size:7px;
-  }
-  .card{
-    left:25%;
-    bottom:6%;
-    width:34%;
-    height:50%;
-    padding:2%;
-    border-width:3px;
-  }
-  .card-head{font-size:7px}
-  .card-sub{font-size:5px}
-  .card-field{font-size:7px;margin:4px 0}
-  .card-field small{font-size:5px}
-  .monitor{
-    right:1%;
-    top:7%;
-    width:39%;
-    height:77%;
-    border-width:4px;
-    padding:2%;
-  }
-  .monitor-head{font-size:7px}
-  .monitor-row{font-size:6px;grid-template-columns:40% 60%}
-  .monitor-section{font-size:6px}
-  .loan-status{font-size:6px;padding:3px}
-  .controls{grid-template-columns:repeat(2,1fr)}
-  .btn{font-size:10px;min-height:45px}
-  .lower{grid-template-columns:1fr}
+ #game{padding:5px}
+ .logo{font-size:13px}
+ .stats{width:100%;justify-content:space-between;font-size:9px}
+ .scene{aspect-ratio:4/3;border-width:3px}
+ .dialog{font-size:7px;width:25%;padding:3px}
+ .card{left:24%;width:35%;height:49%;padding:2%;border-width:3px}
+ .card-title{font-size:7px}
+ .card-sub{font-size:5px}
+ .card-field{font-size:7px;padding:3px 0}
+ .card-field small{font-size:5px}
+ .monitor{right:1%;top:6%;width:40%;height:79%;border-width:4px;padding:2%}
+ .monitor-head{font-size:7px}
+ .section{font-size:6px}
+ .data-row{font-size:6px;grid-template-columns:40% 60%}
+ .loan{font-size:6px;padding:3px}
+ .controls{grid-template-columns:repeat(2,1fr)}
+ .btn{min-height:49px;font-size:11px}
+ .lower{grid-template-columns:1fr}
 }
 @media(max-width:380px){
-  .scene{aspect-ratio:1/1}
-  .card{left:23%;width:36%;height:48%}
-  .monitor{width:40%}
-  .stats{width:100%;justify-content:space-between}
+ .scene{aspect-ratio:1/1}
+ .card{left:22%;width:37%;height:48%}
+ .monitor{width:41%}
 }
 </style>
 </head>
@@ -369,119 +223,100 @@ button{
 <div id="game">
 
 <header class="topbar">
-  <div class="logo">KOPERASI LIFE</div>
-  <div class="stats">
-    <span>HARI <b id="day">1</b></span>
-    <span>UANG <b id="money">Rp0</b></span>
-    <span>REPUTASI <b id="rep">50</b></span>
-  </div>
+ <div class="logo">KOPERASI LIFE</div>
+ <div class="stats">
+  <span>HARI <b id="day">1</b></span>
+  <span>UANG <b id="money">Rp0</b></span>
+  <span>REP <b id="rep">50</b></span>
+ </div>
 </header>
 
-<!-- AREA GAME UTAMA: WAJAH, KARTU, MONITOR -->
 <div class="scene">
-  <canvas id="art" width="960" height="540"></canvas>
+ <canvas id="art" width="960" height="540"></canvas>
+ <div class="scene-ui">
 
-  <div class="scene-ui">
-    <div class="npc-dialog" id="dialog">
-      "Selamat siang. Tolong periksa identitas saya."
-    </div>
-
-    <div class="card">
-      <div class="card-head">KARTU IDENTITAS ANGGOTA</div>
-      <div class="card-sub">KOPERASI MAJU BERSAMA</div>
-      <div class="card-field">
-        <small>NAMA</small>
-        <b id="cardName">-</b>
-      </div>
-      <div class="card-field">
-        <small>NO IDENTITAS</small>
-        <b id="cardId">-</b>
-      </div>
-      <div class="card-field">
-        <small>TANGGAL LAHIR</small>
-        <b id="cardBirth">-</b>
-      </div>
-      <div class="card-field">
-        <small>PEKERJAAN</small>
-        <b id="cardJob">-</b>
-      </div>
-      <div class="card-seal">KMB</div>
-    </div>
-
-    <div class="monitor">
-      <div class="monitor-head">
-        <span>DATABASE ANGGOTA</span>
-        <span id="dbLight">●</span>
-      </div>
-      <div class="monitor-content" id="monitorContent">
-        <div style="text-align:center;padding:20px 3px;font-size:8px">
-          SISTEM DATABASE<br><br>
-          MENUNGGU PENCARIAN IDENTITAS...
-        </div>
-      </div>
-    </div>
-    <div class="monitor-stand"></div>
-    <div class="monitor-base"></div>
+  <div class="dialog" id="dialog">
+   "Selamat siang. Tolong periksa identitas saya."
   </div>
+
+  <div class="card">
+   <div class="card-title">KARTU IDENTITAS ANGGOTA</div>
+   <div class="card-sub">KOPERASI MAJU BERSAMA</div>
+   <div class="card-field"><small>NAMA</small><b id="cardName">-</b></div>
+   <div class="card-field"><small>NO IDENTITAS</small><b id="cardId">-</b></div>
+   <div class="card-field"><small>TANGGAL LAHIR</small><b id="cardBirth">-</b></div>
+   <div class="card-field"><small>PEKERJAAN</small><b id="cardJob">-</b></div>
+   <div class="seal">KMB</div>
+  </div>
+
+  <div class="monitor">
+   <div class="monitor-head">
+    <span>DATABASE ANGGOTA</span>
+    <span id="dbLight">●</span>
+   </div>
+   <div class="monitor-content" id="monitorContent">
+    <div style="text-align:center;padding:20px 2px;font-size:8px">
+     DATABASE ANGGOTA<br><br>MENUNGGU PENCARIAN...
+    </div>
+   </div>
+  </div>
+  <div class="stand"></div>
+  <div class="base"></div>
+ </div>
 </div>
 
-<div class="screen-bottom">
-  <span id="caseNumber">BERKAS #001</span>
-  <span id="caseLevel">TINGKAT 1</span>
-  <span id="energy">ENERGI 100</span>
+<div class="bottom-info">
+ <span id="caseNumber">BERKAS #001</span>
+ <span id="level">TINGKAT 1</span>
+ <span id="energy">ENERGI 100</span>
 </div>
 
 <div class="controls">
-  <button class="btn search" id="searchBtn" onclick="searchPerson()">CARI IDENTITAS</button>
-  <button class="btn" id="inspectBtn" onclick="inspect()">PERIKSA KARTU</button>
-  <button class="btn pass" id="passBtn" onclick="decide(true)" disabled>TERIMA</button>
-  <button class="btn reject" id="rejectBtn" onclick="decide(false)" disabled>TOLAK</button>
+ <button type="button" class="btn search" id="searchBtn">CARI IDENTITAS</button>
+ <button type="button" class="btn" id="inspectBtn">PERIKSA KARTU</button>
+ <button type="button" class="btn pass" id="passBtn" disabled>TERIMA</button>
+ <button type="button" class="btn reject" id="rejectBtn" disabled>TOLAK</button>
 </div>
 
 <div class="message" id="message">
-  Pemohon menunggu pemeriksaan. Cari identitas untuk melihat data database dan riwayat pinjaman.
+ Pemohon menunggu pemeriksaan. Cari identitas untuk memulai.
 </div>
 
 <div class="controls">
-  <button class="btn next" id="nextBtn" onclick="nextCase()" disabled>PEMOHON BERIKUTNYA</button>
-  <button class="btn" onclick="rest()">ISTIRAHAT</button>
+ <button type="button" class="btn next" id="nextBtn" disabled>PEMOHON BERIKUTNYA</button>
+ <button type="button" class="btn" id="restBtn">ISTIRAHAT</button>
 </div>
 
 <div class="lower">
-  <div class="box">
-    <div class="box-title">KEUANGAN PETUGAS</div>
-    <p>Gaji mingguan: <b id="wage">Rp350.000</b></p>
-    <p>Biaya hidup harian: <b id="living">Rp95.000</b></p>
-    <p>Kas koperasi: <b id="cash">Rp10.000.000</b></p>
-    <p>Kasus selesai: <b id="completed">0</b></p>
-  </div>
-
-  <div class="box">
-    <div class="box-title">UPGRADE PERALATAN</div>
-    <div id="upgrades"></div>
-  </div>
+ <div class="box">
+  <div class="box-title">KEUANGAN PETUGAS</div>
+  <p>Gaji mingguan: <b id="wage">Rp350.000</b></p>
+  <p>Biaya hidup/hari: <b id="living">Rp95.000</b></p>
+  <p>Kas koperasi: <b id="cash">Rp10.000.000</b></p>
+  <p>Kasus selesai: <b id="completed">0</b></p>
+ </div>
+ <div class="box">
+  <div class="box-title">UPGRADE PERALATAN</div>
+  <div id="upgrades"></div>
+ </div>
 </div>
 
 <div class="box" style="margin-top:8px">
-  <div class="box-title">CATATAN PEKERJAAN</div>
-  <div class="log" id="log"></div>
+ <div class="box-title">CATATAN PEKERJAAN</div>
+ <div class="log" id="log"></div>
 </div>
 
 </div>
 
 <script>
-/* =====================================================
-   KOPERASI LIFE
-   Seluruh grafis dibuat sendiri melalui Canvas.
-   Tidak menggunakan resource eksternal.
-===================================================== */
+"use strict";
 
 const $=id=>document.getElementById(id);
-const money=n=>"Rp"+Math.floor(n).toLocaleString("id-ID");
+const rupiah=n=>"Rp"+Math.floor(n).toLocaleString("id-ID");
 const rand=a=>a[Math.floor(Math.random()*a.length)];
-const clone=o=>JSON.parse(JSON.stringify(o));
+const copy=o=>JSON.parse(JSON.stringify(o));
 
-const initialMembers=[
+const members=[
  {name:"Andi Pratama",id:"3174011204950001",birth:"12-04-1995",job:"Karyawan Swasta",loan:"Bersih",amount:0},
  {name:"Siti Rahma",id:"3174010809980002",birth:"08-09-1998",job:"Guru",loan:"Tunggakan",amount:850000},
  {name:"Budi Santoso",id:"3174012111900003",birth:"21-11-1990",job:"Pedagang",loan:"Kredit Macet",amount:5200000},
@@ -496,528 +331,422 @@ const initialMembers=[
  {name:"Ayu Wulandari",id:"3174011709970012",birth:"17-09-1997",job:"Pegawai Kantor",loan:"Bersih",amount:0}
 ];
 
-const defaultState={
- day:1,
- money:550000,
- rep:50,
- energy:100,
- cash:10000000,
- completed:0,
- cases:0,
+const defaults={
+ day:1,money:550000,rep:50,energy:100,cash:10000000,
+ completed:0,cases:0,
  upgrades:{scanner:0,computer:0,training:0},
- logs:["Hari pertama bertugas di koperasi."],
- members:clone(initialMembers)
+ logs:["Hari pertama bertugas."],
+ members:copy(members)
 };
 
 let S;
 try{
  const old=JSON.parse(localStorage.getItem("koperasiLifePixel"));
  S=old?{
-  ...clone(defaultState),
-  ...old,
-  upgrades:{...defaultState.upgrades,...old.upgrades},
-  members:old.members?.length?old.members:clone(initialMembers),
+  ...copy(defaults),...old,
+  upgrades:{...defaults.upgrades,...old.upgrades},
+  members:old.members?.length?old.members:copy(members),
   logs:old.logs||[]
- }:clone(defaultState);
-}catch(e){S=clone(defaultState)}
+ }:copy(defaults);
+}catch(e){S=copy(defaults)}
 
 let current=null;
 let searched=false;
 let inspected=false;
-let comparison=null;
-let completedCase=false;
+let finished=false;
 
-/* ================= PIXEL ART ================= */
+/* PIXEL ART */
 
-const canvas=$("art");
-const ctx=canvas.getContext("2d");
-ctx.imageSmoothingEnabled=false;
-
-function rect(x,y,w,h,color){
- ctx.fillStyle=color;
- ctx.fillRect(x,y,w,h);
-}
-function pixelFace(){
- // Area ruangan
- rect(0,0,960,540,"#393735");
- rect(0,0,960,285,"#77736b");
- rect(0,285,960,255,"#302923");
-
- // Dinding kayu belakang
+function drawArt(){
+ const c=$("art"),x=c.getContext("2d");
+ x.imageSmoothingEnabled=false;
+ function r(a,b,w,h,color){
+  x.fillStyle=color;x.fillRect(a,b,w,h);
+ }
+ r(0,0,960,540,"#514e48");
+ r(0,0,960,285,"#77736b");
  for(let y=290;y<540;y+=28){
-  rect(0,y,960,3,"#171717");
-  rect(0,y+5,960,2,"#554338");
+  r(0,y,960,3,"#171717");
+  r(0,y+5,960,2,"#554338");
  }
+ r(0,0,960,5,"#292929");
 
- // Jendela kantor
- rect(0,0,960,190,"#87847e");
- rect(0,180,960,12,"#292929");
- for(let x=0;x<960;x+=70){
-  rect(x,0,3,185,"#6a6864");
- }
- rect(0,0,960,5,"#292929");
+ // NPC
+ r(65,340,240,200,"#343b3a");
+ r(90,350,190,150,"#48504b");
+ r(105,380,160,130,"#303634");
+ r(165,305,75,80,"#a36c53");
+ r(110,150,190,230,"#332521");
+ r(125,175,165,185,"#432b27");
+ r(111,235,30,55,"#9b624e");
+ r(278,235,28,55,"#9b624e");
+ r(135,175,145,165,"#bd805f");
+ r(145,185,130,140,"#cb8b68");
+ r(135,190,12,115,"#9a614e");
+ r(260,190,15,110,"#a76b55");
+ r(125,165,160,35,"#30211e");
+ r(120,180,25,80,"#34231f");
+ r(270,190,20,75,"#34231f");
+ r(145,155,110,18,"#46302a");
+ r(155,225,42,7,"#372521");
+ r(218,225,42,7,"#372521");
+ r(164,242,26,9,"#272323");
+ r(225,242,26,9,"#272323");
+ r(174,244,8,6,"#e5d1b7");
+ r(235,244,8,6,"#e5d1b7");
+ r(200,250,13,30,"#a96d55");
+ r(193,277,22,7,"#9b604d");
+ r(178,302,57,7,"#4d2825");
+ r(187,310,38,4,"#e4a080");
+ r(150,345,110,20,"#c0b59a");
+ r(180,345,50,50,"#313c39");
 
- // Lampu dan noda pixel
- for(let i=0;i<90;i++){
-  const x=Math.random()*960;
-  const y=Math.random()*180;
-  rect(x,y,2,2,"#aaa69d");
- }
-
- // Siluet luar jendela
- for(let i=0;i<30;i++){
-  const x=Math.random()*960;
-  const y=30+Math.random()*130;
-  rect(x,y,8+Math.random()*15,10+Math.random()*25,"#666661");
- }
-
- // NPC badan
- rect(65,340,240,200,"#343b3a");
- rect(90,350,190,150,"#48504b");
- rect(105,380,160,130,"#303634");
-
- // Leher
- rect(165,305,75,80,"#a36c53");
-
- // Rambut belakang
- rect(110,150,190,230,"#332521");
- rect(125,175,165,185,"#432b27");
-
- // Telinga
- rect(111,235,30,55,"#9b624e");
- rect(278,235,28,55,"#9b624e");
-
- // Wajah
- rect(135,175,145,165,"#bd805f");
- rect(145,185,130,140,"#cb8b68");
-
- // Bayangan wajah
- rect(135,190,12,115,"#9a614e");
- rect(260,190,15,110,"#a76b55");
-
- // Rambut
- rect(125,165,160,35,"#30211e");
- rect(120,180,25,80,"#34231f");
- rect(270,190,20,75,"#34231f");
- rect(145,155,110,18,"#46302a");
-
- // Alis
- rect(155,225,42,7,"#372521");
- rect(218,225,42,7,"#372521");
-
- // Mata
- rect(164,242,26,9,"#272323");
- rect(225,242,26,9,"#272323");
- rect(174,244,8,6,"#e5d1b7");
- rect(235,244,8,6,"#e5d1b7");
-
- // Hidung
- rect(200,250,13,30,"#a96d55");
- rect(193,277,22,7,"#9b604d");
-
- // Mulut
- rect(178,302,57,7,"#4d2825");
- rect(187,310,38,4,"#e4a080");
-
- // Kerah baju
- rect(150,345,110,20,"#c0b59a");
- rect(180,345,50,50,"#313c39");
-
- // Meja depan
- rect(0,430,960,110,"#4a3b2e");
- rect(0,430,960,12,"#9a7954");
- rect(0,444,960,10,"#211d19");
-
- // Tekstur meja
- for(let x=0;x<960;x+=45){
-  rect(x,475,25,3,"#68513b");
-  rect(x+15,505,20,2,"#2e261e");
- }
-
- // Monitor belakang frame
- rect(615,40,320,390,"#262522");
- rect(625,50,300,360,"#77756a");
- rect(635,60,280,340,"#c7c0a9");
-
- // Monitor stand
- rect(735,410,90,70,"#48463e");
- rect(690,475,180,15,"#777064");
-
- // Bayangan layar
- rect(630,65,270,325,"#bdb7a2");
-
- // Hiasan pixel meja
- rect(20,455,95,50,"#81765c");
- rect(30,465,75,30,"#b2a17a");
- rect(45,472,45,15,"#665d48");
- rect(420,465,120,50,"#2d2924");
- rect(430,475,100,30,"#51483a");
+ // Monitor dan meja
+ r(0,430,960,110,"#4a3b2e");
+ r(0,430,960,12,"#9a7954");
+ r(0,444,960,10,"#211d19");
+ r(615,40,320,390,"#262522");
+ r(625,50,300,360,"#77756a");
+ r(635,60,280,340,"#c7c0a9");
+ r(735,410,90,70,"#48463e");
+ r(690,475,180,15,"#777064");
+ r(20,455,95,50,"#81765c");
+ r(30,465,75,30,"#b2a17a");
+ r(45,472,45,15,"#665d48");
+ r(420,465,120,50,"#2d2924");
+ r(430,475,100,30,"#51483a");
 }
-pixelFace();
+drawArt();
 
-/* ================= GAME DATA ================= */
+/* UTILITAS */
 
-const fakeNames=[
- "Rizky Ramadhan","Doni Setiawan","Sulastri Wati",
- "Eko Prasetyo","Taufik Hidayat","Mira Anggraini"
-];
-const fakeJobs=[
- "Tidak bekerja","Karyawan","Pedagang","Pelajar","Tidak diketahui"
-];
-
-function generateCase(){
- S.cases++;
- const registered=Math.random()<0.82;
- let real;
-
- if(registered){
-  real=clone(rand(S.members));
- }else{
-  real={
-   name:rand(fakeNames),
-   id:"9999"+String(Math.floor(Math.random()*999999999999)).padStart(12,"0"),
-   birth:"01-01-1990",
-   job:rand(fakeJobs),
-   loan:"Tidak ditemukan",
-   amount:0
-  };
- }
-
- const card=clone(real);
- const errors=[];
- const difficulty=Math.min(4,1+Math.floor(S.cases/5));
- const errorChance=Math.min(.85,.35+S.cases*.012);
-
- if(Math.random()<errorChance){
-  const fields=["name","id","birth","job"];
-  const count=1+Math.floor(Math.random()*difficulty);
-  const used=[];
-
-  for(let i=0;i<count;i++){
-   const available=fields.filter(x=>!used.includes(x));
-   if(!available.length)break;
-   const f=rand(available);
-   used.push(f);
-   if(f==="name")card.name=rand(fakeNames);
-   if(f==="id")card.id="3174"+String(Math.floor(Math.random()*999999999999)).padStart(12,"0");
-   if(f==="birth")card.birth="01-01-1980";
-   if(f==="job")card.job=rand(fakeJobs);
-   errors.push(f);
-  }
- }
-
- current={
-  real,
-  card,
-  registered,
-  errors,
-  suspicious:!registered||errors.length>0
- };
-
- searched=false;
- inspected=false;
- comparison=null;
- completedCase=false;
-
- $("cardName").textContent=card.name;
- $("cardId").textContent=card.id;
- $("cardBirth").textContent=card.birth;
- $("cardJob").textContent=card.job;
-
- $("caseNumber").textContent="BERKAS #"+String(S.cases).padStart(3,"0");
- $("caseLevel").textContent="TINGKAT "+Math.min(10,Math.ceil(S.cases/5));
- $("dialog").textContent=rand([
-  '"Tolong periksa kartu saya."',
-  '"Saya ingin mengurus pinjaman."',
-  '"Saya datang untuk transaksi koperasi."',
-  '"Ini kartu anggota saya."'
- ]);
-
- $("monitorContent").innerHTML=`
-  <div style="text-align:center;padding:20px 2px;font-size:8px">
-   DATABASE ANGGOTA<br><br>
-   MENUNGGU PENCARIAN...
-  </div>`;
- $("dbLight").style.color="#b8a85f";
-
- $("message").className="message";
- $("message").textContent="Pemohon menunggu pemeriksaan. Cari identitas untuk melihat data database dan riwayat pinjaman.";
-
- $("passBtn").disabled=true;
- $("rejectBtn").disabled=true;
- $("nextBtn").disabled=true;
-
+function save(){
+ try{
+  localStorage.setItem("koperasiLifePixel",JSON.stringify(S));
+ }catch(e){}
+}
+function log(t){
+ S.logs.unshift("Hari "+S.day+": "+t);
+ S.logs=S.logs.slice(0,30);
+ renderUI();
  save();
- updateUI();
-}
-
-/* ================= DATABASE MONITOR ================= */
-
-function searchPerson(){
- if(completedCase)return;
- if(searched){
-  $("message").textContent="Data sudah ditampilkan pada monitor.";
-  return;
- }
- if(!useEnergy(2))return;
-
- searched=true;
-
- // Pencarian memakai identitas internal kasus.
- // Data kartu palsu tidak mengubah data database.
- const found=current.registered?
-  S.members.find(m=>
-   m.name===current.real.name &&
-   m.id===current.real.id
-  ):null;
-
- current.database=found||null;
-
- if(!found){
-  $("monitorContent").innerHTML=`
-   <div class="monitor-section">HASIL PENCARIAN IDENTITAS</div>
-   <div class="loan-status bad">
-    DATA TIDAK DITEMUKAN<br>
-    Nomor identitas tidak terdaftar dalam database koperasi.
-   </div>
-   <div class="monitor-section">RIWAYAT PINJAMAN</div>
-   <div class="loan-status bad">
-    Tidak ada riwayat pinjaman yang dapat diverifikasi.
-   </div>`;
-  $("dbLight").style.color="#d35a4e";
- }else{
-  $("monitorContent").innerHTML=`
-   <div class="monitor-section">DATA IDENTITAS ANGGOTA</div>
-   ${row("NAMA",found.name)}
-   ${row("NO IDENTITAS",found.id)}
-   ${row("TANGGAL LAHIR",found.birth)}
-   ${row("PEKERJAAN",found.job)}
-   <div class="monitor-section">RIWAYAT PINJAMAN</div>
-   ${loanDisplay(found)}
-  `;
-  $("dbLight").style.color="#7caa67";
- }
-
- $("message").textContent=found?
-  "Data ditemukan. Riwayat pinjaman anggota sudah otomatis ditampilkan. Bandingkan identitas dengan kartu pemohon.":
-  "Data tidak ditemukan. Pemohon tidak memiliki record anggota yang dapat diverifikasi.";
-
- addLog("Mencari identitas "+current.card.name+".");
- save();
-}
-function row(label,value){
- return `<div class="monitor-row"><span>${label}</span><b>${escapeHTML(value)}</b></div>`;
-}
-function loanDisplay(m){
- if(m.loan==="Bersih"){
-  return `<div class="loan-status clean">
-   STATUS: RIWAYAT BERSIH<br>
-   Tidak ada tunggakan.<br>
-   Tidak ada kredit macet.
-  </div>`;
- }
- if(m.loan==="Tunggakan"){
-  return `<div class="loan-status arrears">
-   STATUS: ADA TUNGGAKAN<br>
-   Nominal tunggakan: ${money(m.amount)}<br>
-   Perlu pemeriksaan lebih lanjut.
-  </div>`;
- }
- if(m.loan==="Kredit Macet"){
-  return `<div class="loan-status bad">
-   STATUS: KREDIT MACET<br>
-   Sisa kewajiban: ${money(m.amount)}<br>
-   Catatan risiko kredit tinggi.
-  </div>`;
- }
- return `<div class="loan-status bad">RIWAYAT TIDAK TERSEDIA</div>`;
 }
 function escapeHTML(v){
  return String(v??"-").replace(/[&<>"']/g,c=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
+function row(a,b){
+ return `<div class="data-row"><span>${a}</span><b>${escapeHTML(b)}</b></div>`;
+}
 
-/* ================= INSPECTION ================= */
+/* PEMOHON */
 
-function inspect(){
- if(completedCase)return;
- if(!useEnergy(1))return;
- inspected=true;
- $("message").textContent="Kartu diperiksa secara visual. Cocokkan empat data identitas dengan monitor sebelum menentukan keputusan.";
- addLog("Memeriksa kartu fisik.");
+function generateCase(){
+ S.cases++;
+
+ const registered=Math.random()<.82;
+ let real;
+
+ if(registered){
+  real=copy(rand(S.members));
+ }else{
+  real={
+   name:rand(["Rizky Ramadhan","Doni Setiawan","Sulastri Wati","Eko Prasetyo","Taufik Hidayat"]),
+   id:"9999"+String(Math.floor(Math.random()*999999999999)).padStart(12,"0"),
+   birth:"01-01-1990",
+   job:rand(["Tidak bekerja","Karyawan","Pedagang","Pelajar"]),
+   loan:"Tidak ditemukan",amount:0
+  };
+ }
+
+ const card=copy(real);
+ const errors=[];
+ const count=Math.random()<.4?0:1+Math.floor(Math.random()*Math.min(4,1+Math.floor(S.cases/5)));
+ const fields=["name","id","birth","job"];
+
+ for(let i=0;i<count;i++){
+  const available=fields.filter(f=>!errors.includes(f));
+  if(!available.length)break;
+  const f=rand(available);
+  errors.push(f);
+  if(f==="name")card.name=rand(["Rizky Ramadhan","Doni Setiawan","Sulastri Wati"]);
+  if(f==="id")card.id="3174"+String(Math.floor(Math.random()*999999999999)).padStart(12,"0");
+  if(f==="birth")card.birth="01-01-1980";
+  if(f==="job")card.job=rand(["Tidak bekerja","Karyawan","Tidak diketahui"]);
+ }
+
+ current={real,card,registered,errors,database:null};
+ searched=false;inspected=false;finished=false;
+
+ $("cardName").textContent=card.name;
+ $("cardId").textContent=card.id;
+ $("cardBirth").textContent=card.birth;
+ $("cardJob").textContent=card.job;
+
+ $("dialog").textContent=rand([
+  '"Tolong periksa kartu saya."',
+  '"Saya ingin mengurus pinjaman."',
+  '"Saya datang untuk transaksi koperasi."',
+  '"Ini kartu identitas saya."'
+ ]);
+
+ $("caseNumber").textContent="BERKAS #"+String(S.cases).padStart(3,"0");
+ $("level").textContent="TINGKAT "+Math.min(10,Math.ceil(S.cases/5));
+
+ $("monitorContent").innerHTML=
+  '<div style="text-align:center;padding:20px 2px;font-size:8px">DATABASE ANGGOTA<br><br>MENUNGGU PENCARIAN...</div>';
+
+ $("dbLight").style.color="#b8a85f";
+ $("message").className="message";
+ $("message").textContent="Pemohon menunggu pemeriksaan. Cari identitas untuk memulai.";
+
+ // Kunci tombol keputusan sebelum pencarian.
+ $("passBtn").disabled=true;
+ $("rejectBtn").disabled=true;
+ $("nextBtn").disabled=true;
+
+ renderUI();
  save();
 }
-function compare(){
+
+/* DATABASE */
+
+function searchPerson(){
+ if(!current||finished)return;
+ if(searched){
+  $("message").textContent="Data sudah ditemukan. Silakan ambil keputusan.";
+  return;
+ }
+ if(!spendEnergy(2))return;
+
+ searched=true;
+
+ const found=current.registered?
+  S.members.find(m=>m.id===current.real.id)||null:null;
+
+ current.database=found;
+
+ if(found){
+  $("monitorContent").innerHTML=`
+   <div class="section">DATA IDENTITAS ANGGOTA</div>
+   ${row("NAMA",found.name)}
+   ${row("NO IDENTITAS",found.id)}
+   ${row("TANGGAL LAHIR",found.birth)}
+   ${row("PEKERJAAN",found.job)}
+   <div class="section">RIWAYAT PINJAMAN</div>
+   ${loanDisplay(found)}
+  `;
+  $("dbLight").style.color="#628f50";
+ }else{
+  $("monitorContent").innerHTML=`
+   <div class="section">HASIL PENCARIAN</div>
+   <div class="loan bad">DATA TIDAK DITEMUKAN<br>Identitas tidak terdaftar.</div>
+   <div class="section">RIWAYAT PINJAMAN</div>
+   <div class="loan bad">Tidak ada riwayat pinjaman yang dapat diverifikasi.</div>
+  `;
+  $("dbLight").style.color="#c34f45";
+ }
+
+ // PERBAIKAN UTAMA:
+ // Tombol keputusan selalu diaktifkan setelah pencarian berhasil selesai.
+ $("passBtn").disabled=false;
+ $("rejectBtn").disabled=false;
+
+ $("message").textContent=found?
+  "Data ditemukan. Identitas dan riwayat pinjaman telah ditampilkan. Silakan pilih TERIMA atau TOLAK.":
+  "Data tidak ditemukan. Silakan tentukan keputusan.";
+ log("Pencarian identitas "+current.card.name+".");
+}
+
+function loanDisplay(m){
+ if(m.loan==="Bersih"){
+  return `<div class="loan clean">STATUS: BERSIH<br>Tidak ada tunggakan.<br>Tidak ada kredit macet.</div>`;
+ }
+ if(m.loan==="Tunggakan"){
+  return `<div class="loan arrears">STATUS: TUNGGAKAN<br>Nominal: ${rupiah(m.amount)}<br>Perlu pemeriksaan lebih lanjut.</div>`;
+ }
+ if(m.loan==="Kredit Macet"){
+  return `<div class="loan bad">STATUS: KREDIT MACET<br>Sisa kewajiban: ${rupiah(m.amount)}<br>Risiko kredit tinggi.</div>`;
+ }
+ return `<div class="loan bad">Riwayat tidak tersedia.</div>`;
+}
+
+/* PEMERIKSAAN */
+
+function inspect(){
+ if(!current||finished)return;
+ if(!spendEnergy(1))return;
+ inspected=true;
+ $("message").textContent="Kartu sudah diperiksa. Cocokkan empat data identitas dengan monitor.";
+ log("Memeriksa kartu pemohon.");
+}
+function identityMatches(){
  const a=current.card;
  const b=current.database;
  if(!b)return false;
- return a.name===b.name &&
-        a.id===b.id &&
-        a.birth===b.birth &&
+ return a.name===b.name&&
+        a.id===b.id&&
+        a.birth===b.birth&&
         a.job===b.job;
 }
 
-/* ================= DECISION ================= */
+/* KEPUTUSAN */
 
 function decide(approve){
+ if(!current)return;
+
+ // Validasi langsung pada fungsi agar aman untuk sentuhan mobile.
+ if(finished){
+  $("message").textContent="Keputusan kasus ini sudah diambil.";
+  return;
+ }
  if(!searched){
   $("message").textContent="Cari identitas terlebih dahulu.";
   return;
  }
- if(completedCase)return;
- if(!useEnergy(2))return;
+ if(!spendEnergy(2))return;
 
- const identityMatch=current.database?compare():false;
- const correctDecision=approve?identityMatch:!identityMatch;
+ const match=identityMatches();
+ const correct=approve?match:!match;
 
- completedCase=true;
+ finished=true;
  S.completed++;
 
- if(correctDecision){
+ if(correct){
   const reward=approve?18000:15000;
   S.money+=reward;
   S.rep=Math.min(100,S.rep+2);
   $("message").className="message good";
   $("message").textContent=
-   (approve?
-    "Keputusan benar. Identitas sesuai dan pemohon diterima. ":
-    "Keputusan benar. Data tidak sesuai atau tidak ditemukan, pemohon ditolak. "
-   )+"Upah: "+money(reward)+".";
-  addLog("Keputusan benar. +"+money(reward));
+   (approve?"Keputusan benar. Pemohon diterima. ":"Keputusan benar. Pemohon ditolak. ")+
+   "Upah "+rupiah(reward)+".";
+  log("Keputusan benar. +"+rupiah(reward));
  }else{
   S.money=Math.max(0,S.money-15000);
   S.rep=Math.max(0,S.rep-5);
   $("message").className="message bad";
-  $("message").textContent="Keputusan salah! Kamu kehilangan Rp15.000 dan reputasi berkurang.";
-  addLog("Kesalahan pemeriksaan. Penalti Rp15.000.");
+  $("message").textContent="Keputusan salah! Penalti Rp15.000 dan reputasi berkurang.";
+  log("Kesalahan pemeriksaan. Penalti Rp15.000.");
  }
 
  $("passBtn").disabled=true;
  $("rejectBtn").disabled=true;
  $("nextBtn").disabled=false;
- updateUI();
+
+ renderUI();
  save();
 }
-function nextCase(){
- if(!completedCase)return;
- advanceDay();
- generateCase();
-}
 
-/* ================= ECONOMY ================= */
+/* EKONOMI */
 
-function useEnergy(n){
+function spendEnergy(n){
  if(S.energy<n){
-  $("message").textContent="Energi tidak cukup. Istirahat terlebih dahulu.";
+  $("message").textContent="Energi tidak cukup. Silakan istirahat.";
   return false;
  }
  S.energy-=n;
- updateUI();
+ renderUI();
  return true;
+}
+function nextCase(){
+ if(!finished)return;
+ advanceDay();
+ generateCase();
 }
 function advanceDay(){
  S.day++;
- const living=95000;
- S.money-=living;
+ S.money-=95000;
+ S.energy=Math.min(100,S.energy+15);
 
  if(S.money<0){
   S.rep=Math.max(0,S.rep-2);
-  addLog("Uang tidak cukup untuk biaya hidup.");
+  log("Uang tidak cukup untuk biaya hidup.");
  }
  if(S.day%7===0){
   const wage=350000+S.upgrades.training*25000;
   S.money+=wage;
-  addLog("Gaji mingguan diterima: "+money(wage));
+  log("Gaji mingguan diterima "+rupiah(wage));
  }
- S.energy=Math.min(100,S.energy+15);
- if(S.rep===0){
+ if(S.rep<=0){
   S.rep=5;
   S.money=Math.max(0,S.money-50000);
-  addLog("Peringatan dari pengelola koperasi.");
  }
- updateUI();
 }
 function rest(){
- if(!completedCase){
-  $("message").textContent="Selesaikan pemeriksaan pemohon sebelum beristirahat.";
+ if(!finished){
+  $("message").textContent="Selesaikan kasus terlebih dahulu.";
   return;
  }
  advanceDay();
  S.energy=Math.min(100,S.energy+45);
- addLog("Mengambil waktu istirahat.");
+ log("Mengambil waktu istirahat.");
  generateCase();
 }
 
-/* ================= UPGRADES ================= */
+/* UPGRADE */
 
 const upgrades=[
- {id:"scanner",name:"Scanner Identitas",desc:"Mengurangi energi pencarian.",base:750000,max:5},
- {id:"computer",name:"Komputer Database",desc:"Meningkatkan fasilitas administrasi.",base:1200000,max:5},
- {id:"training",name:"Pelatihan Petugas",desc:"Meningkatkan gaji mingguan.",base:1600000,max:5}
+ {id:"scanner",name:"Scanner Identitas",base:750000,desc:"Meningkatkan fasilitas pemeriksaan."},
+ {id:"computer",name:"Komputer Database",base:1200000,desc:"Meningkatkan perangkat administrasi."},
+ {id:"training",name:"Pelatihan Petugas",base:1600000,desc:"Meningkatkan gaji mingguan."}
 ];
-function upgradeCost(u){
+function cost(u){
  return Math.floor(u.base*Math.pow(1.85,S.upgrades[u.id]));
 }
 function buyUpgrade(id){
  const u=upgrades.find(x=>x.id===id);
  if(!u)return;
- const level=S.upgrades[id];
- const cost=upgradeCost(u);
- if(level>=u.max)return;
- if(S.money<cost){
-  $("message").textContent="Uang tidak cukup untuk membeli upgrade.";
-  return;
- }
- S.money-=cost;
+ const price=cost(u);
+ if(S.upgrades[id]>=5||S.money<price)return;
+ S.money-=price;
  S.upgrades[id]++;
- addLog("Membeli upgrade "+u.name+".");
- updateUI();
- save();
+ log("Membeli upgrade "+u.name+".");
 }
 
-/* ================= UI ================= */
+/* TAMPILAN */
 
-function updateUI(){
+function renderUI(){
  $("day").textContent=S.day;
- $("money").textContent=money(S.money);
+ $("money").textContent=rupiah(S.money);
  $("rep").textContent=S.rep;
  $("energy").textContent="ENERGI "+S.energy;
- $("wage").textContent=money(350000+S.upgrades.training*25000);
- $("living").textContent=money(95000);
- $("cash").textContent=money(S.cash);
+ $("wage").textContent=rupiah(350000+S.upgrades.training*25000);
+ $("living").textContent=rupiah(95000);
+ $("cash").textContent=rupiah(S.cash);
  $("completed").textContent=S.completed;
 
  $("upgrades").innerHTML=upgrades.map(u=>{
   const lv=S.upgrades[u.id];
-  const cost=upgradeCost(u);
-  return `
-   <p><b>${u.name}</b> — Lv.${lv}/${u.max}</p>
+  const price=cost(u);
+  return `<p><b>${u.name}</b> Lv.${lv}/5</p>
    <p>${u.desc}</p>
-   <button class="upgrade-btn" onclick="buyUpgrade('${u.id}')"
-    ${lv>=u.max||S.money<cost?"disabled":""}>
-    ${lv>=u.max?"MAKSIMUM":"BELI "+money(cost)}
-   </button>
-  `;
+   <button type="button" class="upgrade" data-upgrade="${u.id}" ${lv>=5||S.money<price?"disabled":""}>
+    ${lv>=5?"MAKSIMUM":"BELI "+rupiah(price)}
+   </button>`;
  }).join("");
 
- $("log").innerHTML=S.logs.slice(0,20).map(x=>
-  "<div>"+escapeHTML(x)+"</div>"
- ).join("");
-}
-function addLog(t){
- S.logs.unshift("Hari "+S.day+": "+t);
- S.logs=S.logs.slice(0,30);
- updateUI();
-}
-function save(){
- localStorage.setItem("koperasiLifePixel",JSON.stringify(S));
+ $("log").innerHTML=S.logs.slice(0,20).map(t=>"<div>"+escapeHTML(t)+"</div>").join("");
 }
 
-/* ================= START ================= */
+/* EVENT LISTENER: TOUCH DAN CLICK */
+
+$("searchBtn").addEventListener("click",searchPerson);
+$("inspectBtn").addEventListener("click",inspect);
+$("passBtn").addEventListener("click",()=>decide(true));
+$("rejectBtn").addEventListener("click",()=>decide(false));
+$("nextBtn").addEventListener("click",nextCase);
+$("restBtn").addEventListener("click",rest);
+
+$("upgrades").addEventListener("click",e=>{
+ const btn=e.target.closest("[data-upgrade]");
+ if(btn)buyUpgrade(btn.dataset.upgrade);
+});
+
+/* MULAI */
 
 generateCase();
-updateUI();
+renderUI();
 
 </script>
 </body>
