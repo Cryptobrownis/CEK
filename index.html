@@ -9,62 +9,43 @@
 
 <style>
 :root{
- --bg:#101010;
- --panel:#20201d;
- --line:#514c40;
- --paper:#ded5b9;
- --ink:#292821;
- --green:#a9c18a;
- --red:#c56a5b;
- --yellow:#e3c56d;
+ --bg:#101010;--panel:#20201d;--line:#514c40;
+ --paper:#ded5b9;--ink:#292821;--green:#a9c18a;
+ --red:#c56a5b;--yellow:#e3c56d;
 }
 *{box-sizing:border-box}
 html,body{
- margin:0;min-height:100%;
- background:var(--bg);color:#eee;
- font-family:monospace;
- touch-action:pan-y;
+ margin:0;min-height:100%;background:var(--bg);
+ color:#eee;font-family:monospace;touch-action:pan-y;
 }
 button{
- font-family:monospace;
- touch-action:manipulation;
- -webkit-tap-highlight-color:transparent;
- user-select:none;
+ font-family:monospace;touch-action:manipulation;
+ -webkit-tap-highlight-color:transparent;user-select:none;
 }
-#game{
- width:100%;max-width:1100px;margin:auto;
- padding:8px;
-}
+#game{width:100%;max-width:1100px;margin:auto;padding:8px}
 .topbar{
- display:flex;justify-content:space-between;
- align-items:center;gap:8px;flex-wrap:wrap;
- padding:8px 3px;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:8px;flex-wrap:wrap;padding:8px 3px;
 }
 .logo{font-weight:bold;color:#d9c58b;font-size:16px;letter-spacing:2px}
 .stats{display:flex;gap:9px;font-size:10px;color:#aaa}
 .stats b{color:#f1dda1}
 .scene{
- width:100%;position:relative;
- aspect-ratio:16/9;overflow:hidden;
+ width:100%;position:relative;aspect-ratio:16/9;overflow:hidden;
  background:#514e48;border:4px solid #292929;
  box-shadow:0 0 0 2px #686257;
 }
-#art{width:100%;height:100%;display:block}
+#art{width:100%;height:100%;display:block;image-rendering:pixelated}
 .scene-ui{position:absolute;inset:0;pointer-events:none}
 .dialog{
  position:absolute;left:2%;top:30%;width:25%;
- background:#e0d8c5;color:#29251f;
- border:3px solid #776e5d;padding:5px;
- font-size:clamp(6px,1vw,11px);
- line-height:1.4;
+ background:#e0d8c5;color:#29251f;border:3px solid #776e5d;
+ padding:5px;font-size:clamp(6px,1vw,11px);line-height:1.4;
 }
 .card{
- position:absolute;left:28%;bottom:7%;
- width:32%;height:49%;
- background:#ded5b9;color:#302c25;
- border:5px solid #887d63;
- box-shadow:4px 4px #171717;
- padding:2.5%;overflow:hidden;
+ position:absolute;left:28%;bottom:7%;width:32%;height:49%;
+ background:#ded5b9;color:#302c25;border:5px solid #887d63;
+ box-shadow:4px 4px #171717;padding:2.5%;overflow:hidden;
 }
 .card-title{
  text-align:center;font-size:clamp(6px,1.1vw,11px);
@@ -73,8 +54,7 @@ button{
 }
 .card-sub{text-align:center;font-size:clamp(5px,.75vw,8px);margin-bottom:7px}
 .card-field{
- font-size:clamp(6px,1vw,10px);
- border-bottom:1px dotted #9b9075;
+ font-size:clamp(6px,1vw,10px);border-bottom:1px dotted #9b9075;
  padding:4px 0;overflow-wrap:anywhere;
 }
 .card-field small{
@@ -82,115 +62,120 @@ button{
  color:#77705e;margin-bottom:2px;
 }
 .seal{
- position:absolute;right:4%;bottom:4%;
- border:3px double #9a4b40;border-radius:50%;
- color:#9a4b40;width:20%;aspect-ratio:1;
+ position:absolute;right:4%;bottom:4%;border:3px double #9a4b40;
+ border-radius:50%;color:#9a4b40;width:20%;aspect-ratio:1;
  display:grid;place-items:center;font-size:8px;
 }
 .monitor{
- position:absolute;right:2%;top:7%;
- width:37%;height:77%;
- background:#c9c1aa;
- border:7px solid #55534a;
- box-shadow:4px 4px #1b1b1b;
- color:#24271e;padding:2%;overflow:hidden;
+ position:absolute;right:2%;top:7%;width:37%;height:77%;
+ background:#c9c1aa;border:7px solid #55534a;
+ box-shadow:4px 4px #1b1b1b;color:#24271e;
+ padding:2%;overflow:hidden;
 }
 .monitor-head{
  display:flex;justify-content:space-between;
- border-bottom:2px solid #68775a;
- padding-bottom:4px;font-size:clamp(6px,1vw,10px);
- font-weight:bold;color:#42513d;
+ border-bottom:2px solid #68775a;padding-bottom:4px;
+ font-size:clamp(6px,1vw,10px);font-weight:bold;color:#42513d;
 }
-.monitor-content{
- height:calc(100% - 20px);
- margin-top:4px;overflow:auto;
-}
+.monitor-content{height:calc(100% - 20px);margin-top:4px;overflow:auto}
 .section{
- font-size:clamp(5px,.8vw,9px);
- font-weight:bold;color:#58694d;
- border-bottom:1px solid #8d9078;
- padding:4px 0 2px;margin-top:3px;
+ font-size:clamp(5px,.8vw,9px);font-weight:bold;color:#58694d;
+ border-bottom:1px solid #8d9078;padding:4px 0 2px;margin-top:3px;
 }
 .data-row{
- display:grid;grid-template-columns:39% 61%;
- gap:2px;padding:3px 0;
- border-bottom:1px dotted #aaa18a;
- font-size:clamp(5px,.8vw,9px);
- overflow-wrap:anywhere;
+ display:grid;grid-template-columns:39% 61%;gap:2px;
+ padding:3px 0;border-bottom:1px dotted #aaa18a;
+ font-size:clamp(5px,.8vw,9px);overflow-wrap:anywhere;
 }
 .data-row span{color:#68634f}
 .loan{
- margin-top:5px;padding:5px;
- font-size:clamp(5px,.85vw,9px);
- line-height:1.5;background:#b8b39a;
- border-left:4px solid #687b50;
+ margin-top:5px;padding:5px;font-size:clamp(5px,.85vw,9px);
+ line-height:1.5;background:#b8b39a;border-left:4px solid #687b50;
 }
 .loan.clean{border-color:#537d4c}
 .loan.arrears{border-color:#b17b34}
 .loan.bad{border-color:#a33f38}
-.stand{
- position:absolute;right:13%;bottom:3%;
- width:13%;height:5%;background:#5a5549;
-}
-.base{
- position:absolute;right:8%;bottom:0;
- width:23%;height:3%;background:#696456;
-}
+.stand{position:absolute;right:13%;bottom:3%;width:13%;height:5%;background:#5a5549}
+.base{position:absolute;right:8%;bottom:0;width:23%;height:3%;background:#696456}
 .bottom-info{
- display:flex;justify-content:space-between;
- font-size:10px;color:#aaa;
- padding:8px 2px;
+ display:flex;justify-content:space-between;font-size:10px;
+ color:#aaa;padding:8px 2px;
 }
-.controls{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:8px;margin-top:7px;
-}
+.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:7px}
 .btn{
- border:2px solid #676b58;
- background:#343b34;color:#eee;
- min-height:48px;padding:10px 5px;
- font-size:11px;font-weight:bold;
- border-radius:2px;
- cursor:pointer;
+ border:2px solid #676b58;background:#343b34;color:#eee;
+ min-height:48px;padding:10px 5px;font-size:11px;
+ font-weight:bold;border-radius:2px;cursor:pointer;
 }
 .btn:active{filter:brightness(1.35);transform:translateY(2px)}
-.btn:disabled{
- opacity:.35;
- filter:grayscale(1);
- cursor:not-allowed;
-}
+.btn:disabled{opacity:.35;filter:grayscale(1);cursor:not-allowed}
 .search{background:#3b523d;border-color:#829b71}
 .pass{background:#31543a;border-color:#73956b}
 .reject{background:#633632;border-color:#a65c51}
 .next{background:#554b30;border-color:#a18b52}
 .message{
- min-height:45px;margin-top:8px;
- background:#191c19;border:1px solid #45483e;
- padding:10px;font-size:11px;
+ min-height:45px;margin-top:8px;background:#191c19;
+ border:1px solid #45483e;padding:10px;font-size:11px;
  line-height:1.5;color:#d0cbb9;
 }
 .message.good{color:#b5dc9c;border-color:#57794b}
 .message.bad{color:#e69a8b;border-color:#914c43}
-.lower{
- display:grid;grid-template-columns:1fr 1fr;
- gap:8px;margin-top:10px;
-}
-.box{
- background:#191b19;border:1px solid #42483e;
- padding:10px;
-}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.box{background:#191b19;border:1px solid #42483e;padding:10px}
 .box-title{
- color:#c9b978;font-size:11px;
- border-bottom:1px solid #44483e;
+ color:#c9b978;font-size:11px;border-bottom:1px solid #44483e;
  padding-bottom:6px;margin-bottom:7px;
 }
 .box p{font-size:10px;line-height:1.5;color:#b4b4a5;margin:4px 0}
 .upgrade{
- width:100%;min-height:36px;margin:5px 0;
- background:#343b34;border:1px solid #697459;
- color:#eee;font-size:10px;
+ width:100%;min-height:36px;margin:5px 0;background:#343b34;
+ border:1px solid #697459;color:#eee;font-size:10px;
 }
 .log{font-size:9px;color:#aaa;line-height:1.7}
+
+/* STRUK GAJIAN */
+.overlay{
+ position:fixed;inset:0;z-index:1000;display:none;
+ align-items:center;justify-content:center;padding:14px;
+ background:rgba(0,0,0,.88);overflow-y:auto;
+}
+.overlay.show{display:flex}
+.receipt{
+ width:100%;max-width:440px;background:#e2dac1;color:#29271f;
+ border:5px solid #756c56;box-shadow:7px 7px #000;
+ padding:17px;font-family:monospace;max-height:94vh;overflow-y:auto;
+}
+.receipt h2{
+ text-align:center;font-size:17px;letter-spacing:2px;
+ margin:3px 0 5px;color:#38452f;
+}
+.receipt-sub{text-align:center;font-size:9px;color:#655f4d}
+.receipt-line{border-top:1px dashed #837a65;margin:12px 0}
+.receipt h3{font-size:11px;margin:10px 0 6px;color:#536044}
+.receipt-row{
+ display:flex;justify-content:space-between;gap:10px;
+ font-size:11px;padding:5px 0;border-bottom:1px dotted #b0a78e;
+}
+.receipt-row span:last-child{text-align:right;font-weight:bold}
+.receipt-row.total{
+ border-top:2px solid #655d49;border-bottom:2px solid #655d49;
+ margin-top:7px;padding:8px 0;font-size:12px;
+}
+.receipt-note{
+ font-size:9px;line-height:1.5;color:#6b654f;margin-top:10px;
+}
+.receipt-actions{display:grid;gap:8px;margin-top:15px}
+.receipt-btn{
+ width:100%;min-height:45px;border:2px solid #4c5940;
+ background:#3c5237;color:white;font-weight:bold;font-size:11px;
+ padding:10px;cursor:pointer;
+}
+.receipt-btn.save{background:#4b5149;border-color:#747d6a}
+.receipt-btn.exit{background:#633b35;border-color:#9c6257}
+.save-status{
+ min-height:16px;text-align:center;color:#47613d;
+ font-size:10px;margin-top:8px;
+}
 @media(max-width:600px){
  #game{padding:5px}
  .logo{font-size:13px}
@@ -207,9 +192,10 @@ button{
  .section{font-size:6px}
  .data-row{font-size:6px;grid-template-columns:40% 60%}
  .loan{font-size:6px;padding:3px}
- .controls{grid-template-columns:repeat(2,1fr)}
  .btn{min-height:49px;font-size:11px}
  .lower{grid-template-columns:1fr}
+ .receipt{padding:13px}
+ .receipt h2{font-size:15px}
 }
 @media(max-width:380px){
  .scene{aspect-ratio:1/1}
@@ -234,11 +220,7 @@ button{
 <div class="scene">
  <canvas id="art" width="960" height="540"></canvas>
  <div class="scene-ui">
-
-  <div class="dialog" id="dialog">
-   "Selamat siang. Tolong periksa identitas saya."
-  </div>
-
+  <div class="dialog" id="dialog">"Selamat siang. Tolong periksa identitas saya."</div>
   <div class="card">
    <div class="card-title">KARTU IDENTITAS ANGGOTA</div>
    <div class="card-sub">KOPERASI MAJU BERSAMA</div>
@@ -248,11 +230,9 @@ button{
    <div class="card-field"><small>PEKERJAAN</small><b id="cardJob">-</b></div>
    <div class="seal">KMB</div>
   </div>
-
   <div class="monitor">
    <div class="monitor-head">
-    <span>DATABASE ANGGOTA</span>
-    <span id="dbLight">●</span>
+    <span>DATABASE ANGGOTA</span><span id="dbLight">●</span>
    </div>
    <div class="monitor-content" id="monitorContent">
     <div style="text-align:center;padding:20px 2px;font-size:8px">
@@ -260,8 +240,7 @@ button{
     </div>
    </div>
   </div>
-  <div class="stand"></div>
-  <div class="base"></div>
+  <div class="stand"></div><div class="base"></div>
  </div>
 </div>
 
@@ -294,6 +273,8 @@ button{
   <p>Biaya hidup/hari: <b id="living">Rp95.000</b></p>
   <p>Kas koperasi: <b id="cash">Rp10.000.000</b></p>
   <p>Kasus selesai: <b id="completed">0</b></p>
+  <p>Pelayanan hari ini: <b id="todayCases">0 / 5</b></p>
+  <p>Hari menuju gajian: <b id="paydayCountdown">7 hari</b></p>
  </div>
  <div class="box">
   <div class="box-title">UPGRADE PERALATAN</div>
@@ -305,7 +286,44 @@ button{
  <div class="box-title">CATATAN PEKERJAAN</div>
  <div class="log" id="log"></div>
 </div>
+</div>
 
+<!-- LAYAR STRUK GAJIAN -->
+<div class="overlay" id="paydayOverlay">
+ <div class="receipt">
+  <h2>STRUK GAJIAN</h2>
+  <div class="receipt-sub">KOPERASI MAJU BERSAMA</div>
+  <div class="receipt-sub" id="receiptPeriod">REKAP MINGGUAN</div>
+  <div class="receipt-line"></div>
+
+  <h3>PEMASUKAN</h3>
+  <div class="receipt-row"><span>Upah pelayanan</span><span id="receiptIncome">Rp0</span></div>
+  <div class="receipt-row"><span>Gaji pokok</span><span id="receiptSalary">Rp0</span></div>
+  <div class="receipt-row"><span>Bonus upgrade</span><span id="receiptBonus">Rp0</span></div>
+  <div class="receipt-row total"><span>TOTAL PEMASUKAN</span><span id="receiptTotalIncome">Rp0</span></div>
+
+  <h3>PENGELUARAN</h3>
+  <div class="receipt-row"><span>Biaya hidup 7 hari</span><span id="receiptLiving">Rp0</span></div>
+  <div class="receipt-row"><span>Penalti kesalahan</span><span id="receiptPenalty">Rp0</span></div>
+  <div class="receipt-row total"><span>TOTAL PENGELUARAN</span><span id="receiptTotalExpense">Rp0</span></div>
+
+  <div class="receipt-line"></div>
+  <div class="receipt-row total"><span>SALDO BERSIH MINGGU INI</span><span id="receiptNet">Rp0</span></div>
+  <div class="receipt-row"><span>Uang sekarang</span><span id="receiptBalance">Rp0</span></div>
+  <div class="receipt-row"><span>Kasus dilayani</span><span id="receiptCases">0 orang</span></div>
+
+  <div class="receipt-note">
+   * Struk merupakan laporan keuangan simulasi permainan.
+   Gaji dibayarkan setiap tujuh hari kerja.
+  </div>
+
+  <div class="receipt-actions">
+   <button type="button" class="receipt-btn" id="continueBtn">LANJUT PROGRES</button>
+   <button type="button" class="receipt-btn save" id="saveBtn">SIMPAN GAME</button>
+   <button type="button" class="receipt-btn exit" id="exitBtn">EXIT</button>
+  </div>
+  <div class="save-status" id="saveStatus"></div>
+ </div>
 </div>
 
 <script>
@@ -334,6 +352,9 @@ const members=[
 const defaults={
  day:1,money:550000,rep:50,energy:100,cash:10000000,
  completed:0,cases:0,
+ servedToday:0,dayFinished:false,paydayPending:false,
+ weekIncome:0,weekSalary:0,weekExpenses:0,
+ weekLiving:0,weekPenalty:0,weekCases:0,
  upgrades:{scanner:0,computer:0,training:0},
  logs:["Hari pertama bertugas."],
  members:copy(members)
@@ -346,7 +367,14 @@ try{
   ...copy(defaults),...old,
   upgrades:{...defaults.upgrades,...old.upgrades},
   members:old.members?.length?old.members:copy(members),
-  logs:old.logs||[]
+  logs:old.logs||[],
+  servedToday:old.servedToday||0,
+  weekIncome:old.weekIncome||0,
+  weekSalary:old.weekSalary||0,
+  weekExpenses:old.weekExpenses||0,
+  weekLiving:old.weekLiving||0,
+  weekPenalty:old.weekPenalty||0,
+  weekCases:old.weekCases||0
  }:copy(defaults);
 }catch(e){S=copy(defaults)}
 
@@ -356,22 +384,16 @@ let inspected=false;
 let finished=false;
 
 /* PIXEL ART */
-
 function drawArt(){
  const c=$("art"),x=c.getContext("2d");
  x.imageSmoothingEnabled=false;
- function r(a,b,w,h,color){
-  x.fillStyle=color;x.fillRect(a,b,w,h);
- }
+ function r(a,b,w,h,color){x.fillStyle=color;x.fillRect(a,b,w,h)}
  r(0,0,960,540,"#514e48");
  r(0,0,960,285,"#77736b");
  for(let y=290;y<540;y+=28){
-  r(0,y,960,3,"#171717");
-  r(0,y+5,960,2,"#554338");
+  r(0,y,960,3,"#171717");r(0,y+5,960,2,"#554338");
  }
  r(0,0,960,5,"#292929");
-
- // NPC
  r(65,340,240,200,"#343b3a");
  r(90,350,190,150,"#48504b");
  r(105,380,160,130,"#303634");
@@ -400,8 +422,6 @@ function drawArt(){
  r(187,310,38,4,"#e4a080");
  r(150,345,110,20,"#c0b59a");
  r(180,345,50,50,"#313c39");
-
- // Monitor dan meja
  r(0,430,960,110,"#4a3b2e");
  r(0,430,960,12,"#9a7954");
  r(0,444,960,10,"#211d19");
@@ -419,17 +439,18 @@ function drawArt(){
 drawArt();
 
 /* UTILITAS */
-
 function save(){
  try{
   localStorage.setItem("koperasiLifePixel",JSON.stringify(S));
- }catch(e){}
+  return true;
+ }catch(e){
+  return false;
+ }
 }
 function log(t){
  S.logs.unshift("Hari "+S.day+": "+t);
  S.logs=S.logs.slice(0,30);
- renderUI();
- save();
+ renderUI();save();
 }
 function escapeHTML(v){
  return String(v??"-").replace(/[&<>"']/g,c=>({
@@ -441,10 +462,10 @@ function row(a,b){
 }
 
 /* PEMOHON */
-
 function generateCase(){
- S.cases++;
+ if(S.dayFinished||S.paydayPending)return;
 
+ S.cases++;
  const registered=Math.random()<.82;
  let real;
 
@@ -468,8 +489,7 @@ function generateCase(){
  for(let i=0;i<count;i++){
   const available=fields.filter(f=>!errors.includes(f));
   if(!available.length)break;
-  const f=rand(available);
-  errors.push(f);
+  const f=rand(available);errors.push(f);
   if(f==="name")card.name=rand(["Rizky Ramadhan","Doni Setiawan","Sulastri Wati"]);
   if(f==="id")card.id="3174"+String(Math.floor(Math.random()*999999999999)).padStart(12,"0");
   if(f==="birth")card.birth="01-01-1980";
@@ -500,20 +520,17 @@ function generateCase(){
  $("dbLight").style.color="#b8a85f";
  $("message").className="message";
  $("message").textContent="Pemohon menunggu pemeriksaan. Cari identitas untuk memulai.";
-
- // Kunci tombol keputusan sebelum pencarian.
  $("passBtn").disabled=true;
  $("rejectBtn").disabled=true;
  $("nextBtn").disabled=true;
+ $("nextBtn").textContent="PEMOHON BERIKUTNYA";
 
- renderUI();
- save();
+ renderUI();save();
 }
 
 /* DATABASE */
-
 function searchPerson(){
- if(!current||finished)return;
+ if(!current||finished||S.dayFinished)return;
  if(searched){
   $("message").textContent="Data sudah ditemukan. Silakan ambil keputusan.";
   return;
@@ -521,10 +538,8 @@ function searchPerson(){
  if(!spendEnergy(2))return;
 
  searched=true;
-
  const found=current.registered?
   S.members.find(m=>m.id===current.real.id)||null:null;
-
  current.database=found;
 
  if(found){
@@ -548,11 +563,8 @@ function searchPerson(){
   $("dbLight").style.color="#c34f45";
  }
 
- // PERBAIKAN UTAMA:
- // Tombol keputusan selalu diaktifkan setelah pencarian berhasil selesai.
  $("passBtn").disabled=false;
  $("rejectBtn").disabled=false;
-
  $("message").textContent=found?
   "Data ditemukan. Identitas dan riwayat pinjaman telah ditampilkan. Silakan pilih TERIMA atau TOLAK.":
   "Data tidak ditemukan. Silakan tentukan keputusan.";
@@ -573,49 +585,38 @@ function loanDisplay(m){
 }
 
 /* PEMERIKSAAN */
-
 function inspect(){
- if(!current||finished)return;
+ if(!current||finished||S.dayFinished)return;
  if(!spendEnergy(1))return;
  inspected=true;
  $("message").textContent="Kartu sudah diperiksa. Cocokkan empat data identitas dengan monitor.";
  log("Memeriksa kartu pemohon.");
 }
 function identityMatches(){
- const a=current.card;
- const b=current.database;
+ const a=current.card,b=current.database;
  if(!b)return false;
- return a.name===b.name&&
-        a.id===b.id&&
-        a.birth===b.birth&&
-        a.job===b.job;
+ return a.name===b.name&&a.id===b.id&&a.birth===b.birth&&a.job===b.job;
 }
 
 /* KEPUTUSAN */
-
 function decide(approve){
- if(!current)return;
-
- // Validasi langsung pada fungsi agar aman untuk sentuhan mobile.
- if(finished){
-  $("message").textContent="Keputusan kasus ini sudah diambil.";
-  return;
- }
+ if(!current||finished||S.dayFinished)return;
  if(!searched){
-  $("message").textContent="Cari identitas terlebih dahulu.";
-  return;
+  $("message").textContent="Cari identitas terlebih dahulu.";return;
  }
  if(!spendEnergy(2))return;
 
  const match=identityMatches();
  const correct=approve?match:!match;
-
  finished=true;
  S.completed++;
+ S.servedToday++;
+ S.weekCases++;
 
  if(correct){
   const reward=approve?18000:15000;
   S.money+=reward;
+  S.weekIncome+=reward;
   S.rep=Math.min(100,S.rep+2);
   $("message").className="message good";
   $("message").textContent=
@@ -623,7 +624,10 @@ function decide(approve){
    "Upah "+rupiah(reward)+".";
   log("Keputusan benar. +"+rupiah(reward));
  }else{
-  S.money=Math.max(0,S.money-15000);
+  const penalty=15000;
+  S.money=Math.max(0,S.money-penalty);
+  S.weekPenalty+=penalty;
+  S.weekExpenses+=penalty;
   S.rep=Math.max(0,S.rep-5);
   $("message").className="message bad";
   $("message").textContent="Keputusan salah! Penalti Rp15.000 dan reputasi berkurang.";
@@ -632,60 +636,134 @@ function decide(approve){
 
  $("passBtn").disabled=true;
  $("rejectBtn").disabled=true;
- $("nextBtn").disabled=false;
 
- renderUI();
- save();
-}
-
-/* EKONOMI */
-
-function spendEnergy(n){
- if(S.energy<n){
-  $("message").textContent="Energi tidak cukup. Silakan istirahat.";
-  return false;
+ if(S.servedToday>=5){
+  finishDay();
+ }else{
+  $("nextBtn").disabled=false;
+  $("nextBtn").textContent="PEMOHON BERIKUTNYA";
+  $("message").textContent+=" Pelayanan hari ini: "+S.servedToday+"/5.";
  }
- S.energy-=n;
- renderUI();
- return true;
+
+ renderUI();save();
 }
-function nextCase(){
- if(!finished)return;
- advanceDay();
- generateCase();
-}
-function advanceDay(){
- S.day++;
- S.money-=95000;
+
+/* SISTEM HARI DAN GAJIAN */
+function finishDay(){
+ if(S.dayFinished)return;
+
+ S.dayFinished=true;
+ const livingCost=95000;
+ S.money-=livingCost;
+ S.weekLiving+=livingCost;
+ S.weekExpenses+=livingCost;
  S.energy=Math.min(100,S.energy+15);
 
  if(S.money<0){
   S.rep=Math.max(0,S.rep-2);
   log("Uang tidak cukup untuk biaya hidup.");
  }
+
+ $("nextBtn").disabled=false;
+ $("nextBtn").textContent="MULAI HARI BERIKUTNYA";
+
  if(S.day%7===0){
-  const wage=350000+S.upgrades.training*25000;
-  S.money+=wage;
-  log("Gaji mingguan diterima "+rupiah(wage));
- }
- if(S.rep<=0){
-  S.rep=5;
-  S.money=Math.max(0,S.money-50000);
+  const baseWage=350000;
+  const upgradeBonus=S.upgrades.training*25000;
+  const totalWage=baseWage+upgradeBonus;
+
+  S.money+=totalWage;
+  S.weekSalary+=totalWage;
+  S.paydayPending=true;
+
+  log("Gajian hari ke-"+S.day+" diterima: "+rupiah(totalWage));
+  save();
+  showPaydayReceipt(baseWage,upgradeBonus);
+ }else{
+  $("message").className="message good";
+  $("message").textContent=
+   "Hari kerja selesai! 5 pemohon sudah dilayani. Biaya hidup "+rupiah(livingCost)+
+   " telah dipotong. Tekan MULAI HARI BERIKUTNYA untuk lanjut.";
+  $("nextBtn").disabled=false;
+  save();
  }
 }
-function rest(){
- if(!finished){
-  $("message").textContent="Selesaikan kasus terlebih dahulu.";
+
+function showPaydayReceipt(baseWage,upgradeBonus){
+ const income=S.weekIncome;
+ const salary=S.weekSalary;
+ const expenses=S.weekExpenses;
+ const totalIncome=income+salary;
+ const net=totalIncome-expenses;
+
+ $("receiptPeriod").textContent="REKAP HARI 1 - "+S.day;
+ $("receiptIncome").textContent=rupiah(income);
+ $("receiptSalary").textContent=rupiah(baseWage);
+ $("receiptBonus").textContent=rupiah(upgradeBonus);
+ $("receiptTotalIncome").textContent=rupiah(totalIncome);
+ $("receiptLiving").textContent=rupiah(S.weekLiving);
+ $("receiptPenalty").textContent=rupiah(S.weekPenalty);
+ $("receiptTotalExpense").textContent=rupiah(expenses);
+ $("receiptNet").textContent=(net<0?"-":"")+rupiah(Math.abs(net));
+ $("receiptBalance").textContent=rupiah(S.money);
+ $("receiptCases").textContent=S.weekCases+" orang";
+
+ $("saveStatus").textContent="";
+ $("paydayOverlay").classList.add("show");
+}
+
+function continueAfterPayday(){
+ if(!S.paydayPending)return;
+
+ $("paydayOverlay").classList.remove("show");
+ S.paydayPending=false;
+
+ // Rekap minggu sebelumnya ditutup dan dimulai dari nol.
+ S.weekIncome=0;
+ S.weekSalary=0;
+ S.weekExpenses=0;
+ S.weekLiving=0;
+ S.weekPenalty=0;
+ S.weekCases=0;
+
+ startNextDay();
+ save();
+}
+
+function startNextDay(){
+ S.day++;
+ S.servedToday=0;
+ S.dayFinished=false;
+ $("nextBtn").disabled=true;
+ $("nextBtn").textContent="PEMOHON BERIKUTNYA";
+ $("message").className="message";
+ $("message").textContent="Hari baru dimulai. Layani lima pemohon hari ini.";
+ generateCase();
+ renderUI();save();
+}
+
+function nextCase(){
+ if(!finished)return;
+ if(S.servedToday>=5){
+  if(S.paydayPending)return;
+  startNextDay();
   return;
  }
- advanceDay();
- S.energy=Math.min(100,S.energy+45);
- log("Mengambil waktu istirahat.");
  generateCase();
 }
 
-/* UPGRADE */
+function rest(){
+ if(!finished||S.dayFinished){
+  $("message").textContent="Selesaikan lima pelayanan hari ini terlebih dahulu.";
+  return;
+ }
+ S.energy=Math.min(100,S.energy+30);
+ log("Mengambil waktu istirahat. Energi bertambah.");
+ $("message").textContent="Kamu beristirahat sebentar. Energi sekarang "+S.energy+".";
+ save();
+}
 
+/* UPGRADE */
 const upgrades=[
  {id:"scanner",name:"Scanner Identitas",base:750000,desc:"Meningkatkan fasilitas pemeriksaan."},
  {id:"computer",name:"Komputer Database",base:1200000,desc:"Meningkatkan perangkat administrasi."},
@@ -704,8 +782,35 @@ function buyUpgrade(id){
  log("Membeli upgrade "+u.name+".");
 }
 
-/* TAMPILAN */
+/* SIMPAN DAN EXIT */
+function saveAtReceipt(){
+ const ok=save();
+ $("saveStatus").textContent=ok?
+  "GAME BERHASIL DISIMPAN DI PERANGKAT INI.":
+  "GAGAL MENYIMPAN. PERIKSA RUANG PENYIMPANAN BROWSER.";
+}
 
+function exitGame(){
+ save();
+ $("paydayOverlay").classList.remove("show");
+ document.body.innerHTML=`
+  <div style="
+   min-height:100vh;background:#101010;color:#ded5b9;
+   display:flex;align-items:center;justify-content:center;
+   padding:20px;font-family:monospace;text-align:center">
+   <div style="max-width:360px;border:3px solid #625b49;padding:22px;background:#20201d">
+    <h2 style="color:#d9c58b;letter-spacing:2px">KOPERASI LIFE</h2>
+    <p>SESI PERMAINAN SELESAI</p>
+    <p style="font-size:12px;line-height:1.7;color:#aaa">
+     Progress game sudah disimpan di perangkat ini.
+     Kamu bisa menutup halaman ini. Saat game dibuka kembali,
+     progress dapat dilanjutkan dari penyimpanan terakhir.
+    </p>
+   </div>
+  </div>`;
+}
+
+/* TAMPILAN */
 function renderUI(){
  $("day").textContent=S.day;
  $("money").textContent=rupiah(S.money);
@@ -715,10 +820,11 @@ function renderUI(){
  $("living").textContent=rupiah(95000);
  $("cash").textContent=rupiah(S.cash);
  $("completed").textContent=S.completed;
+ $("todayCases").textContent=S.servedToday+" / 5";
+ $("paydayCountdown").textContent=(7-(S.day%7)||7)+" hari";
 
  $("upgrades").innerHTML=upgrades.map(u=>{
-  const lv=S.upgrades[u.id];
-  const price=cost(u);
+  const lv=S.upgrades[u.id],price=cost(u);
   return `<p><b>${u.name}</b> Lv.${lv}/5</p>
    <p>${u.desc}</p>
    <button type="button" class="upgrade" data-upgrade="${u.id}" ${lv>=5||S.money<price?"disabled":""}>
@@ -729,8 +835,7 @@ function renderUI(){
  $("log").innerHTML=S.logs.slice(0,20).map(t=>"<div>"+escapeHTML(t)+"</div>").join("");
 }
 
-/* EVENT LISTENER: TOUCH DAN CLICK */
-
+/* EVENT LISTENER */
 $("searchBtn").addEventListener("click",searchPerson);
 $("inspectBtn").addEventListener("click",inspect);
 $("passBtn").addEventListener("click",()=>decide(true));
@@ -743,11 +848,22 @@ $("upgrades").addEventListener("click",e=>{
  if(btn)buyUpgrade(btn.dataset.upgrade);
 });
 
-/* MULAI */
+$("continueBtn").addEventListener("click",continueAfterPayday);
+$("saveBtn").addEventListener("click",saveAtReceipt);
+$("exitBtn").addEventListener("click",exitGame);
 
-generateCase();
+/* MULAI */
 renderUI();
 
+if(S.paydayPending){
+ showPaydayReceipt(350000,S.upgrades.training*25000);
+}else if(!S.dayFinished){
+ generateCase();
+}else{
+ $("message").textContent="Hari kerja sudah selesai. Tekan MULAI HARI BERIKUTNYA.";
+ $("nextBtn").disabled=false;
+ $("nextBtn").textContent="MULAI HARI BERIKUTNYA";
+}
 </script>
 </body>
 </html>
